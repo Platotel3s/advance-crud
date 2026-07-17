@@ -25,7 +25,11 @@ class MemberController extends Controller
         $kredensial=$request->validated();
         if (Auth::attempt($kredensial)) {
             $request->session()->regenerate();
-            return redirect()->route('book.index');
+            if (Auth::user()->role==='admin') {
+                return redirect()->route('admin.dashboard');
+            }elseif(Auth::user()->role==='member'){
+                return redirect()->route('book.index');
+            }
         }
         return back()->with('error','Email atau password salah');
     }
