@@ -16,6 +16,9 @@ class BukuController extends Controller
         return view('book.index',compact('books'));
     }
     public function create(){
+        if (!Auth::user()->can_add_book && Auth::user()->role!=='admin') {
+            abort(403,'Anda tidak punya akses untuk tambah buku');
+        }
         $penulis=Author::where('user_id',Auth::id())->get();
         $penerbit=Penerbit::where('user_id',Auth::id())->get();
         $tahun=Tahun::where('user_id',Auth::id())->get();
@@ -29,6 +32,9 @@ class BukuController extends Controller
         return redirect()->route('book.index')->with('success','Berhasil menambah buku baru');
     }
     public function edit(string $id){
+        if (!Auth::user()->can_edit_book && Auth::user()->role!=='admin') {
+            abort(403,'Anda tidak punya akses untuk mengedit buku');
+        }
         $pilihBuku=Buku::where('user_id',Auth::id())->findOrFail($id);
         $penulis=Author::where('user_id',Auth::id())->get();
         $penerbit=Penerbit::where('user_id',Auth::id())->get();
@@ -42,7 +48,20 @@ class BukuController extends Controller
         $pilihBuku->penulis()->sync($request->author_id);
         return redirect()->route('book.index');
     }
+    public function show(string $id){
+        if (!Auth::user()->can_read_book && Auth::user()->role!=='admin') {
+            abort(403,'Anda tidak punya akses untuk melihat buku ini');
+        }
+        $pilihBuku=Buku::where('user_id',Auth::id())->findOrFail($id);
+        $penulis=Author::where('user_id',Auth::id())->findOrFail($id);
+        $penerbit=Penerbit::where('user_id',Auth::id())->findOrFail($id);
+        $tahun=Tahun::where('user_id',Auth::id())->findOrFail($id);
+        return view('book.show',compact(['pilihBuku','penulis','penerbit','tahun']));
+    }
     public function destroy(string $id){
+        if (!Auth::user()->can_delete_book && Auth::user()->role!=='admin') {
+            abort(403,'Anda tidak punya akses untuk menghapus buku');
+        }
         $pilihBuku=Buku::where('user_id',Auth::id())->findOrFail($id);
         $pilihBuku->delete();
         return redirect()->route('book.index');

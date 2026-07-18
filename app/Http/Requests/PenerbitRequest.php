@@ -13,7 +13,8 @@ class PenerbitRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nama_penerbit'=>'string'
+            'nama_penerbit'=>'string',
+            'user_id'=>'exists:users,id'
         ];
     }
 }

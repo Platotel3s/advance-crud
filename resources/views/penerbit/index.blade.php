@@ -8,9 +8,9 @@
             <p class="text-sm text-gray-500 mt-1">Kelola seluruh daftar penerbit yang kamu miliki di sini.</p>
         </div>
         <div>
-            <a href="{{ route('book.create') }}" class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            <a href="{{ route('penerbit.create') }}" class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                Tambah Penulis Baru
+                Tambah Penerbit Baru
             </a>
         </div>
     </div>
@@ -38,12 +38,15 @@
                                 <a href="{{route('penerbit.edit',$penerbit->id)}}" class="py-2 px-3 font-semibold rounded-md bg-yellow-500 hover:bg-yellow-600 cursor-pointer text-black">
                                     <i class="fas fa-edit"></i> Edit
                                 </a>
-                                <form action="{{route('penerbit.delete',$penerbit->id)}}">
+                                <form action="{{route('penerbit.delete',$penerbit->id)}}" method="post">
                                     @csrf
                                     <button type="submit" class="py-2 px-3 font-semibold bg-red-500 hover:bg-red-600 cursor-pointer rounded-md text-white">
                                         <i class="fas fa-trash"></i> Hapus
                                     </button>
                                 </form>
+                                <a href="{{route('penerbit.show',$penerbit->id)}}" class="py-2 px-3 font-semibold bg-green-500 hover:bg-green-600 cursor-pointer rounded-md text-white">
+                                    <i class="fas fa-circle-info"></i> Show
+                                </a>
                             </td>
                        </tr>
                     @empty

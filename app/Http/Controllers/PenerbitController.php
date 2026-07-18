@@ -20,7 +20,7 @@ class PenerbitController extends Controller
         return redirect()->route('penerbit.index')->with('success','Berhasil menambah penerbit');
     }
     public function edit(string $id){
-        $pilihPenerbit=Penerbit::findOrFail($id);
+        $pilihPenerbit=Penerbit::where('user_id',Auth::id())->findOrFail($id);
         return view('penerbit.edit',compact('pilihPenerbit'));
     }
     public function show(string $id){

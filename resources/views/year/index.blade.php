@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 @section('title','Lobi member')
 @section('containt')
@@ -39,7 +38,7 @@
                                 <a href="{{route('year.edit',$tahun->id)}}" class="py-2 px-3 font-semibold rounded-md bg-yellow-500 hover:bg-yellow-600 cursor-pointer text-black">
                                     <i class="fas fa-edit"></i> Edit
                                 </a>
-                                <form action="{{route('year.delete',$tahun->id)}}">
+                                <form action="{{route('year.delete',$tahun->id)}}" method="post">
                                     @csrf
                                     <button type="submit" class="py-2 px-3 font-semibold bg-red-500 hover:bg-red-600 cursor-pointer rounded-md text-white">
                                         <i class="fas fa-trash"></i> Hapus

@@ -13,7 +13,7 @@
         <div class="flex flex-col gap-1.5">
             <span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 block">Menu Utama</span>
             @if (Auth::user()->role==='admin')
-                <a href="#"
+                <a href="{{route('admin.usersList')}}"
                    class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/60 transition-all duration-200 group">
                     <i class="fas fa-person text-slate-400 group-hover:text-indigo-500 transition-colors w-5 text-center"></i>
                     <span>Daftar Member</span>
