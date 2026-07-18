@@ -18,6 +18,10 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->enum('role',['member','admin'])->default('member');
+            $table->boolean('can_add_book')->default(false);
+            $table->boolean('can_edit_book')->default(false);
+            $table->boolean('can_delete_book')->default(false);
+            $table->boolean('can_read_book')->default(false);
             $table->rememberToken();
             $table->timestamps();
         });

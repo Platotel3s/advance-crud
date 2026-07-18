@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AuthorRequest;
 use App\Models\Author;
+use App\Models\Buku;
 use Illuminate\Support\Facades\Auth;
 
 class AuthorController extends Controller
@@ -29,8 +30,9 @@ class AuthorController extends Controller
         return redirect()->route('author.index')->with('success','Berhasil memperbarui data penulis '.$pilihAuthor->nama_penulis);
     }
     public function show(string $id){
+        $buku=Buku::where('user_id',Auth::id());
         $pilihAuthor=Author::findOrFail($id);
-        return view('author.show',compact('pilihAuthor'));
+        return view('author.show',compact(['pilihAuthor','buku']));
     }
     public function destroy(string $id) {
         $pilihAuthor=Author::findOrFail($id);

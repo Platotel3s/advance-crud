@@ -14,6 +14,7 @@ class TahunRequest extends FormRequest
     {
         return [
             'tahun'=>'string',
+            'user_id'=>'exists:users,id'
         ];
     }
 }

@@ -33,7 +33,7 @@ Route::middleware(['auth','role:member'])->group(function(){
     Route::controller(PenerbitController::class)->group(function(){
         Route::get('penerbit/index','index')->name('penerbit.index');
         Route::get('penerbit/create','create')->name('penerbit.create');
-        Route::post('penerbit/store','store')->name('penerbit.penerbit');
+        Route::post('penerbit/store','store')->name('penerbit.store');
         Route::get('penerbit/{id}/edit','edit')->name('penerbit.edit');
         Route::get('penerbit/{id}/show','show')->name('penerbit.show');
         Route::put('penerbit/{id}/update','update')->name('penerbit.update');
@@ -62,5 +62,8 @@ Route::middleware(['auth','role:member'])->group(function(){
 Route::middleware(['auth','role:admin'])->group(function(){
     Route::controller(AdminController::class)->group(function(){
         Route::get('dashboard','dashboard')->name('admin.dashboard');
+        Route::get('usersList','usersList')->name('admin.usersList');
+        Route::post('hapusMember/{id}','hapusMember')->name('admin.hapusMember');
+        Route::put('updateAkses/{id}','updateAkses')->name('admin.updateAkses');
     });
 });

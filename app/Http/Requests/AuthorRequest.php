@@ -13,7 +13,8 @@ class AuthorRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nama_penulis'=>'string'
+            'nama_penulis'=>'string',
+            'user_id'=>'exists:users,id'
         ];
     }
 }

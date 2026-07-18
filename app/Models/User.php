@@ -14,7 +14,11 @@ class User extends Authenticatable
         'username',
         'email',
         'password',
-        'role'
+        'role',
+        'can_add_book',
+        'can_edit_book',
+        'can_delete_book',
+        'can_read_book'
     ];
     protected $hidden = [
         'password',
